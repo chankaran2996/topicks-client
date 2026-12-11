@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { FiExternalLink, FiGrid, FiLogOut, FiMenu, FiUser, FiUsers, FiX } from 'react-icons/fi';
+import { FiExternalLink, FiGrid, FiLogOut, FiMenu, FiPackage, FiUser, FiUsers, FiX } from 'react-icons/fi';
 import { useAuth } from '../../auth/AuthContext';
 import useNoIndex from '../../hooks/useNoIndex';
 import logoIcon from '../../assets/logo-icon.png';
 import Overview from './Overview';
 import Team from './Team';
 import Account from './Account';
+import Items from './items/Items';
+import ItemForm from './items/ItemForm';
 
 const LINKS = [
   { to: '/admin', label: 'Overview', Icon: FiGrid, end: true },
+  { to: '/admin/items', label: 'Items', Icon: FiPackage },
   { to: '/admin/team', label: 'Team', Icon: FiUsers },
   { to: '/admin/account', label: 'My account', Icon: FiUser },
 ];
@@ -59,6 +62,9 @@ export default function AdminDashboard() {
         <main className="admin__main">
           <Routes>
             <Route index element={<Overview />} />
+            <Route path="items" element={<Items />} />
+            <Route path="items/new" element={<ItemForm key="new" />} />
+            <Route path="items/:id" element={<ItemForm />} />
             <Route path="team" element={<Team />} />
             <Route path="account" element={<Account />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />

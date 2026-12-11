@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiAlertCircle, FiExternalLink, FiUserPlus } from 'react-icons/fi';
+import { FiAlertCircle, FiClock, FiExternalLink, FiPackage, FiUserPlus } from 'react-icons/fi';
 import { FaWhatsapp, FaInstagram, FaFacebookF } from 'react-icons/fa';
 import { api } from '../../auth/api';
 import { useAuth } from '../../auth/AuthContext';
 import { SITE, waLink } from '../../data/site';
 import { formatDate } from './adminUtils';
+import { formatDay } from './items/itemUtils';
 
 const SITE_PAGES = [
   { to: '/', label: 'Home' },
@@ -30,7 +31,7 @@ export default function Overview() {
     <div className="admin-page">
       <div className="admin-page__head">
         <h1>{greeting}, {user.name}</h1>
-        <p>Here’s what’s happening with your Topicks admin team.</p>
+        <p>Here’s what’s happening at Topicks.</p>
       </div>
 
       {error && <p className="auth-error" role="alert">{error}</p>}
@@ -45,7 +46,27 @@ export default function Overview() {
         </div>
       )}
 
+      {data?.sellBy?.count > 0 && (
+        <div className="admin-alert">
+          <FiClock aria-hidden />
+          <div>
+            <p>
+              <b>{data.sellBy.count} item{data.sellBy.count === 1 ? '' : 's'} near the end of the selling period</b> and still in stock.{' '}
+              <Link to="/admin/items?filter=sellby" className="auth-link">Review items</Link>
+            </p>
+            <ul className="overview-sellby">
+              {data.sellBy.items.map((i) => (
+                <li key={i.id}>
+                  <Link to={`/admin/items/${i.id}`}>{i.code} · {i.name}</Link> — {i.units} left, sell by {formatDay(i.sellByDate)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
       <div className="admin-stats">
+        <div className="admin-stat"><span>Items</span><b>{data ? data.stats.items : '–'}</b></div>
         <div className="admin-stat"><span>Admins</span><b>{data ? data.stats.admins : '–'}</b></div>
         <div className="admin-stat"><span>Active</span><b>{data ? data.stats.active : '–'}</b></div>
         <div className="admin-stat"><span>Pending invites</span><b>{data ? data.stats.pendingInvites : '–'}</b></div>
@@ -80,6 +101,7 @@ export default function Overview() {
         <section className="admin-card">
           <div className="admin-card__head"><h2>Quick actions</h2></div>
           <div className="admin-actions">
+            <Link to="/admin/items/new" className="admin-action"><FiPackage aria-hidden /> Add an item</Link>
             <Link to="/admin/team" className="admin-action"><FiUserPlus aria-hidden /> Invite an admin</Link>
             <a href={waLink()} target="_blank" rel="noreferrer" className="admin-action"><FaWhatsapp aria-hidden /> Store WhatsApp</a>
             <a href={SITE.instagram} target="_blank" rel="noreferrer" className="admin-action"><FaInstagram aria-hidden /> Instagram</a>

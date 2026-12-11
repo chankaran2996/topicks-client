@@ -9,8 +9,8 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
-      // In dev, /api calls go to the Express server.
-      proxy: { '/api': apiTarget },
+      // In dev, /api calls and uploaded images are served by the Express server.
+      proxy: { '/api': apiTarget, '/uploads': apiTarget },
     },
     build: {
       chunkSizeWarningLimit: 1500,
